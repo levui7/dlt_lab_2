@@ -1,12 +1,33 @@
+# Зависимости
 node_modules/
+
+# Next.js
 .next/
+out/
+
+# Переменные окружения
 .env
 .env.*
 !.env.example
 
+# Артефакты Hardhat (token-contract)
+token-contract/artifacts/
+token-contract/cache/
+token-contract/coverage/
+token-contract/types/
+token-contract/dist/
+
+# TypeScript
+*.tsbuildinfo
+
+# Логи
+*.log
+logs/
+
+# ОС и редакторы
 .DS_Store
 Thumbs.db
-*.log
 
-/artifacts/
-/cache/
+# Временные файлы
+*.tmp
+*.bak
