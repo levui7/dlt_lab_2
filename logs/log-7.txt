@@ -1,0 +1,52 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206215600
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 39976
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-7.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-ui> cd C:\Users\Sofya\Desktop\dlt_lab2\poster-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy ignition/modules/Poster-deploy.ts --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition verify chain-11155111 --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition status chain-11155111
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy ignition/modules/Poster-deploy.ts --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition status chain-11155111
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\poster-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy ignition/modules/Poster-deploy.ts --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition status chain-11155111
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\poster-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npm install
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy ignition/modules/Poster-deploy.ts --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition status chain-11155111
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat verify etherscan --network sepolia 0x800Eea32ecE78Af837f7298C69307C6fFBDf078B
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npm run dev
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\poster-ui
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> npm install
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> npm run dev

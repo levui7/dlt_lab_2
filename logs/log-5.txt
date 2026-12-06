@@ -1,0 +1,155 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206174816
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 10472
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-5.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat node
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git status
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git branch
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git add .
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git commit -m "Текущая версия приложения 2"
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git push origin dlt_lab_3
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git branch dlt_lab_4
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git branch
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git switch dlt_lab_4
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git status
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git status
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git branch
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> Start-Transcript -Path "C:\Users\Sofya\Desktop\dlt_lab2\logs\log-6.txt"
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-6.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\poster-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat compile
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test --grep "not enough tokens"
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat clean
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> эnpx hardhat compile
+эnpx : Имя "эnpx" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Проверьте правиль
+ность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ эnpx hardhat compile
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (эnpx:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+эnpx : Имя "эnpx" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Проверьте правил
+ьность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ эnpx hardhat compile
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (эnpx:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat compile
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content Poster.sol
+Get-Content : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\poster-contract\Poster.sol", так как он не существу
+ет.
+строка:1 знак:1
++ Get-Content Poster.sol
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...ract\Poster.sol:String) [Get-Content], ItemNotFoundExce
+ption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+Get-Content : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\poster-contract\Poster.sol", так как он не существ
+ует.
+строка:1 знак:1
++ Get-Content Poster.sol
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...ract\Poster.sol:String) [Get-Content], ItemNotFoundEx
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content .\contracts\Poster.sol
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/utils/Context.sol";
+
+contract Poster is Context {
+    address public tokenAddress;
+    uint256 public threshold;
+    address public owner;
+
+    event NewPost(address indexed user, string content, string indexed tag);
+    event OwnershipTransferred(
+        address indexed previousOwner,
+        address indexed newOwner
+    );
+
+    constructor(address _tokenAddress, uint256 _threshold) {
+        tokenAddress = _tokenAddress;
+        threshold = _threshold;
+        owner = _msgSender();
+        emit OwnershipTransferred(address(0), owner);
+    }
+
+    modifier onlyOwner() {
+        require(owner == _msgSender(), "Ownable: caller is not the owner");
+        _;
+    }
+
+    function post(string memory content, string memory tag) public {
+        IERC20 token = IERC20(tokenAddress);
+        uint256 balance = token.balanceOf(msg.sender);
+        if (balance < threshold) revert("Not enough tokens");
+        emit NewPost(msg.sender, content, tag);
+    }
+
+    function setTokenAddress(address _newTokenAddress) public onlyOwner {
+        tokenAddress = _newTokenAddress;
+    }
+
+    function setThreshold(uint256 _newThreshold) public onlyOwner {
+        threshold = _newThreshold;
+    }
+
+    function transferOwnership(address _newOwner) public virtual onlyOwner {
+        require(_newOwner != address(0), "Ownable: new owner is the zero address");
+        address oldOwner = owner;
+        owner = _newOwner;
+        emit OwnershipTransferred(oldOwner, _newOwner);
+    }
+}
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\poster-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat compile
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx tsc --noEmit
+

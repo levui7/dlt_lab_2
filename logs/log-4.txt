@@ -1,0 +1,485 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206173511
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 39976
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-4.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2> npm install @openzeppelin/contracts
+
+PS C:\Users\Sofya\Desktop\dlt_lab2> Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Counter.ts, ignition\modules\Counter.ts
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\contracts\Counter.sol", так как он не существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...cts\Counter.sol:String) [Remove-Item], ItemNotFoundExce
+ption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\contracts\Counter.sol", так как
+он не существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...cts\Counter.sol:String) [Remove-Ite
+   m], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\contracts\Counter.t.sol", так как он не существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...s\Counter.t.sol:String) [Remove-Item], ItemNotFoundExce
+ption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\contracts\Counter.t.sol", так ка
+к он не существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...s\Counter.t.sol:String) [Remove-Ite
+   m], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\test\Counter.ts", так как он не существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...test\Counter.ts:String) [Remove-Item], ItemNotFoundExce
+ption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\test\Counter.ts", так как он не
+существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...test\Counter.ts:String) [Remove-Ite
+   m], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\ignition\modules\Counter.ts", так как он не существ
+ует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...ules\Counter.ts:String) [Remove-Item], ItemNotFoundExce
+ption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Не удается найти путь "C:\Users\Sofya\Desktop\dlt_lab2\ignition\modules\Counter.ts", та
+к как он не существует.
+строка:1 знак:1
++ Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Coun ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Sofya\...ules\Counter.ts:String) [Remove-Ite
+   m], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.RemoveItemCommand
+
+PS C:\Users\Sofya\Desktop\dlt_lab2> cd C:\Users\Sofya\Desktop\dlt_lab2\token-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> Remove-Item contracts\Counter.sol, contracts\Counter.t.sol, test\Counter.ts, ignition\modules\Counter.ts
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> notepad contracts\Token.sol
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> Get-Content contracts\Token.sol
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.17 <0.9.0;
+
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
+import "@openzeppelin/contracts/utils/Context.sol";
+
+contract Token is Context, IERC20, IERC20Metadata {
+    mapping(address => uint256) private balances;
+    mapping(address => mapping(address => uint256)) private allowances;
+
+    string private _name;
+    string private _symbol;
+    uint8 private _decimals = 18;
+    uint256 private _totalSupply;
+
+    address public owner;
+
+    event OwnershipTransferred(
+        address indexed previousOwner,
+        address indexed newOwner
+    );
+
+    constructor(
+        string memory name_,
+        string memory symbol_,
+        uint256 totalSupply_
+    ) {
+        _name = name_;
+        _symbol = symbol_;
+        _totalSupply = totalSupply_;
+
+        owner = _msgSender();
+        emit OwnershipTransferred(address(0), owner);
+
+        balances[owner] = totalSupply_;
+        emit Transfer(address(0), owner, totalSupply_);
+    }
+
+    modifier onlyOwner() {
+        require(owner == _msgSender(), "Ownable: caller is not the owner");
+        _;
+    }
+
+    function name() public view override returns (string memory) {
+        return _name;
+    }
+
+    function symbol() public view override returns (string memory) {
+        return _symbol;
+    }
+
+    function decimals() public view override returns (uint8) {
+        return _decimals;
+    }
+
+    function totalSupply() public view override returns (uint256) {
+        return _totalSupply;
+    }
+
+    function balanceOf(address account) public view override returns (uint256) {
+        return balances[account];
+    }
+
+    function transfer(address to, uint256 amount) public override returns (bool) {
+        _transfer(_msgSender(), to, amount);
+        return true;
+    }
+
+    function allowance(
+        address owner_,
+        address spender
+    ) public view override returns (uint256) {
+        return allowances[owner_][spender];
+    }
+
+    function approve(address spender, uint256 amount) public override returns (bool) {
+        _approve(_msgSender(), spender, amount);
+        return true;
+    }
+
+    function transferFrom(
+        address from,
+        address to,
+        uint256 amount
+    ) public override returns (bool) {
+        _spendAllowance(from, _msgSender(), amount);
+        _transfer(from, to, amount);
+        return true;
+    }
+
+    function mint(address account, uint256 amount) public onlyOwner {
+        require(account != address(0), "ERC20: mint to the zero address");
+
+        _totalSupply += amount;
+        unchecked {
+            balances[account] += amount;
+        }
+
+        emit Transfer(address(0), account, amount);
+    }
+
+    function transferOwnership(address newOwner) public virtual onlyOwner {
+        require(newOwner != address(0), "Ownable: new owner is the zero address");
+
+        address oldOwner = owner;
+        owner = newOwner;
+        emit OwnershipTransferred(oldOwner, newOwner);
+    }
+
+    function _transfer(address from, address to, uint256 amount) internal {
+        require(from != address(0), "ERC20: transfer from the zero address");
+        require(to != address(0), "ERC20: transfer to the zero address");
+
+        uint256 fromBalance = balances[from];
+        require(fromBalance >= amount, "ERC20: transfer amount exceeds balance");
+
+        unchecked {
+            balances[from] = fromBalance - amount;
+            balances[to] += amount;
+        }
+
+        emit Transfer(from, to, amount);
+    }
+
+    function _approve(
+        address owner_,
+        address spender,
+        uint256 amount
+    ) internal {
+        require(owner_ != address(0), "ERC20: approve from the zero address");
+        require(spender != address(0), "ERC20: approve to the zero address");
+
+        allowances[owner_][spender] = amount;
+        emit Approval(owner_, spender, amount);
+    }
+
+    function _spendAllowance(
+        address owner_,
+        address spender,
+        uint256 amount
+    ) internal {
+        uint256 currentAllowance = allowances[owner_][spender];
+
+        if (currentAllowance != type(uint256).max) {
+            require(currentAllowance >= amount, "ERC20: insufficient allowance");
+            unchecked {
+                _approve(owner_, spender, currentAllowance - amount);
+            }
+        }
+    }
+}
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> notepad test\Token.ts
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> Get-Content test\Token.ts
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { network } from "hardhat";
+
+const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
+
+describe("Token", async function () {
+  const { viem } = await network.create();
+  const publicClient = await viem.getPublicClient();
+
+  it("РїСЂРё СЃРѕР·РґР°РЅРёРё РІС‹РґР°С‘С‚ РјРѕРЅРµС‚С‹", async function () {
+    const totalBalance = 1000n * 10n ** 18n;
+    const [creator] = await viem.getWalletClients();
+    const startBlock = await publicClient.getBlockNumber();
+
+    const token = await viem.deployContract("Token", [
+      "HelloToken",
+      "HELLO",
+      totalBalance,
+    ]);
+
+    const creatorBalance = await token.read.balanceOf([
+      creator.account.address,
+    ]);
+    assert.equal(creatorBalance, totalBalance);
+
+    const events = await publicClient.getContractEvents({
+      address: token.address,
+      abi: token.abi,
+      eventName: "Transfer",
+      fromBlock: startBlock,
+      strict: true,
+    });
+
+    assert.equal(events.length, 1);
+    const [event] = events;
+    assert.ok(event);
+    assert.equal(event.args.from, ZERO_ADDRESS);
+    assert.equal(
+      event.args.to?.toLowerCase(),
+      creator.account.address.toLowerCase(),
+    );
+    assert.equal(event.args.value, totalBalance);
+  });
+
+  it("Р’Р»Р°РґРµР»РµС† РјРѕР¶РµС‚ С‡РµРєР°РЅРёС‚СЊ РјРѕРЅРµС‚С‹. РќРµ РІР»Р°РґРµР»РµС† РЅРµ РјРѕР¶РµС‚", async function () {
+    const totalBalance = 1000n * 10n ** 18n;
+    const [owner, nonOwner] = await viem.getWalletClients();
+    const token = await viem.deployContract("Token", [
+      "HelloToken",
+      "HELLO",
+      totalBalance,
+    ]);
+
+    const mintAmount = 10n * 10n ** 18n;
+    const mintBlock = await publicClient.getBlockNumber();
+
+    const mintTxHash = await token.write.mint(
+      [nonOwner.account.address, mintAmount],
+      { account: owner.account },
+    );
+    await publicClient.waitForTransactionReceipt({ hash: mintTxHash });
+
+    const nonOwnerBalance = await token.read.balanceOf([
+      nonOwner.account.address,
+    ]);
+    assert.equal(nonOwnerBalance, mintAmount);
+
+    const events = await publicClient.getContractEvents({
+      address: token.address,
+      abi: token.abi,
+      eventName: "Transfer",
+      fromBlock: mintBlock,
+      strict: true,
+    });
+
+    const mintEvent = events.find(
+      (item) =>
+        item.args.from === ZERO_ADDRESS &&
+        item.args.to?.toLowerCase() ===
+          nonOwner.account.address.toLowerCase(),
+    );
+
+    assert.ok(mintEvent);
+    assert.equal(mintEvent.args.value, mintAmount);
+
+    try {
+      await token.write.mint(
+        [nonOwner.account.address, mintAmount],
+        { account: nonOwner.account },
+      );
+      assert.fail("Expected mint call by non-owner to throw");
+    } catch (error) {
+      assert.match(
+        (error as Error).message,
+        /Ownable: caller is not the owner/,
+      );
+    }
+  });
+});
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> notepad test\Token.ts
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat build
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> notepad token-contract/ignition/modules/Token-deploy.ts
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261206174636
+**********************
+**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206174647
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 10472
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-4.txt
+PS C:\Windows\System32> cd C:\Users\Sofya\Desktop\dlt_lab2\token-contract\ignition\modules
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract\ignition\modules> cd C:\Users\Sofya\Desktop\dlt_lab2\token-contract\
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat node
+Private Key: 0xc526ee95bf44d8fc405a158bb884d9d1238d99f0612e9f33d006bb0789009aaa
+
+Account #15: 0xcd3b766ccdd6ae721141f452c550ca635964ce71 (10000 ETH)
+Private Key: 0x8166f546bab6da521a8369cab06c5d2b9e46670292d85c875ee9ec20e84ffb61
+
+Account #16: 0x2546bcd3c84621e976d8185a91a922ae77ecec30 (10000 ETH)
+Private Key: 0xea6c44ac03bff858b476bba40716402b03e41b8e97e276d1baec7c37d42484a0
+
+Account #17: 0xbda5747bfd65f08deb54cb465eb87d40e51b197e (10000 ETH)
+Private Key: 0x689af8efa8c651a91ad287602527f3af2fe9f6501a7ac4b061667b5a93e037fd
+
+Account #18: 0xdd2fd4581271e230360230f9337d5c0430bf44c0 (10000 ETH)
+Private Key: 0xde9be858da4a475276426320d5e9262ecfc3ba460bfac56360bfa6c4c28b4ee0
+
+Account #19: 0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199 (10000 ETH)
+Private Key: 0xdf57089febbacf7ba0bc227dafbffa9fc08a93fdc68e1e42411a14efcf23656e
+
+WARNING: Funds sent on live network to accounts with publicly known private keys WILL BE LOST.
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261206174758
+**********************
+**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206174830
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 39976
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-4.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat ignition deploy --network localhost
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat ignition deploy --network localhost ignition/modules/Token-deploy.ts
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> cd C:\Users\Sofya\Desktop\dlt_lab2
+PS C:\Users\Sofya\Desktop\dlt_lab2> Remove-Item package.json, package-lock.json -Force
+PS C:\Users\Sofya\Desktop\dlt_lab2> Remove-Item node_modules -Recurse -Force
+PS C:\Users\Sofya\Desktop\dlt_lab2> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2> cd C:\Users\Sofya\Desktop\dlt_lab2\token-contract\
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\token-contract
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat ignition status chain-11155111 --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat ignition verify chain-11155111 --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat ignition deployments
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> npx hardhat ignition deploy ignition/modules/Token-deploy.ts --network sepolia --verify
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git status
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git add .
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git commit -m "Текущая версия проекта"
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git branch
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> git push origin dlt_lab_3
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-contract> cd C:\Users\Sofya\Desktop\dlt_lab2\token-ui
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-ui> npm run dev
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-ui> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-ui> сс
+сс : Имя "сс" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Проверьте правильност
+ь написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ сс
++ ~~
+    + CategoryInfo          : ObjectNotFound: (сс:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+сс : Имя "сс" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Пр
+оверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попыт
+ку.
+строка:1 знак:1
++ сс
++ ~~
+    + CategoryInfo          : ObjectNotFound: (сс:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\token-ui> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261206215548
+**********************
