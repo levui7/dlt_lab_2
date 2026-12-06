@@ -9,7 +9,7 @@ describe("Token", async function () {
   const { viem } = await network.create();
   const publicClient = await viem.getPublicClient();
 
-  it("при создании выдаёт монеты", async function () {
+  it("при создании выдает монеты", async function () {
     const totalBalance = 1000n * 10n ** 18n;
     const [creator] = await viem.getWalletClients();
     const startBlock = await publicClient.getBlockNumber();
