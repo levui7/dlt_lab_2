@@ -1,0 +1,49 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206140901
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 39976
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-2.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npm add -D dotenv
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> notepad hardhat.config.ts
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> notepad poster-contract\.env
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content ignition\deployments\chain-11155111\deployed_addresses.json
+{
+  "PosterModule#Poster": "0xE399f8eD486b0f3791909Ea7c155cEE1B621bca3"
+}
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy --network sepolia
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat ignition deploy --network sepolia ignition/modules/Poster-deploy.ts
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat verify etherscan --network sepolia 0xE399f8eD486b0f3791909Ea7c155cEE1B621bca3
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content ignition\deployments\chain-11155111\deployed_addresses.json
+{
+  "PosterModule#Poster": "0xE399f8eD486b0f3791909Ea7c155cEE1B621bca3"
+}
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content ignition\deployments\chain-11155111\journal.jsonl | Select-String "DEPLOYMENT_EXECUTION_STATE_COMPLETE"
+
+{"futureId":"PosterModule#Poster","result":{"address":"0xE399f8eD486b0f3791909Ea7c155cEE1B621bca3","type":"SUCCESS"},"type":"DEPLOYMENT_EXECUTION_STATE_COMPLETE"}
+
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261206144442
+**********************

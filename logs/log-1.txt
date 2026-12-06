@@ -1,0 +1,102 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261206140749
+Имя пользователя: WIN-0UPTMJF26IQ\Sofya
+Запуск от имени пользователя: WIN-0UPTMJF26IQ\Sofya
+Имя конфигурации: 
+Компьютер: WIN-0UPTMJF26IQ (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 39976
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл C:\Users\Sofya\Desktop\dlt_lab2\logs\log-1.txt
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> cd "C:\Users\Sofya\Desktop\dlt_lab2\poster-contract"
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat compile
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test nodejs
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test solidity
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content contracts\Poster.sol
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.4.21 <0.9.0;
+
+contract Poster {
+  event NewPost(address indexed user, string content, string indexed tag);
+
+  function post(string memory content, string memory tag) public {
+    emit NewPost(msg.sender, content, tag);
+  }
+}
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content test\Poster.ts
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { network } from "hardhat";
+import { keccak256, toHex } from "viem";
+
+describe("Poster", async function () {
+  const { viem } = await network.create();
+  const publicClient = await viem.getPublicClient();
+  const walletClients = await viem.getWalletClients();
+  const creator = walletClients[0];
+  const creatorAddress = creator.account.address;
+
+  it("post ok", async function () {
+    const poster = await viem.deployContract("Poster");
+
+    // No events before post
+    const deploymentBlock = await publicClient.getBlockNumber();
+    const eventsBefore = await publicClient.getContractEvents({
+      address: poster.address,
+      abi: poster.abi,
+      eventName: "NewPost",
+      fromBlock: deploymentBlock,
+      strict: true,
+    });
+    assert.deepEqual(eventsBefore, []);
+
+    // Post
+    const content = "Hello, world!";
+    const tag = "hello";
+    await poster.write.post([content, tag], { account: creator.account });
+
+    // Expect one NewPost event after
+    const eventsAfter = await publicClient.getContractEvents({
+      address: poster.address,
+      abi: poster.abi,
+      eventName: "NewPost",
+      fromBlock: deploymentBlock,
+      strict: true,
+    });
+    assert.equal(eventsAfter.length, 1);
+    const posted = eventsAfter[0];
+    assert.equal(posted.args.user.toLowerCase(), creatorAddress.toLowerCase());
+    assert.equal(posted.args.content, content);
+    assert.equal(posted.args.tag, keccak256(toHex(tag)));
+  });
+});
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Get-Content ignition\modules\Poster-deploy.ts
+import { buildModule } from "@nomicfoundation/hardhat-ignition/modules";
+
+export default buildModule("PosterModule", (m) => {
+  const poster = m.contract("Poster");
+
+  return { poster };
+});
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat compile --force
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> npx hardhat test
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-contract> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261206140855
+**********************
