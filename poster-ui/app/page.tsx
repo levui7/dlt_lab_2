@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { EventLog } from "web3";
 import Web3 from "web3";
 
@@ -10,6 +10,13 @@ const DEPLOY_BLOCK = 12281986;
 const SEPOLIA_RPC_URL = "https://ethereum-sepolia-rpc.publicnode.com";
 const SEPOLIA_CHAIN_ID_HEX = "0xaa36a7";
 const SEPOLIA_EXPLORER = "https://sepolia.etherscan.io";
+const SEPOLIA_CHAIN_PARAMS = {
+  chainId: SEPOLIA_CHAIN_ID_HEX,
+  chainName: "Sepolia",
+  nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: [SEPOLIA_RPC_URL],
+  blockExplorerUrls: [SEPOLIA_EXPLORER],
+};
 
 const ABI = [
   {
@@ -54,6 +61,11 @@ type Post = {
 
 type EthereumProvider = {
   request: (args: { method: string; params?: unknown }) => Promise<unknown>;
+  on?: (event: string, listener: (payload: unknown) => void) => void;
+  removeListener?: (
+    event: string,
+    listener: (payload: unknown) => void,
+  ) => void;
 };
 
 declare global {
@@ -65,6 +77,22 @@ declare global {
 function shortenAddress(address: string) {
   if (!address) return "";
   return `${address.slice(0, 6)}...${address.slice(-4)}`;
+}
+
+function getErrorMessage(error: unknown, fallback: string) {
+  if (error && typeof error === "object") {
+    const code = (error as { code?: unknown }).code;
+    if (code === -32002) {
+      return "Запрос уже отправлен. Откройте MetaMask и подтвердите подключение, затем попробуйте снова.";
+    }
+    if (code === 4001) {
+      return "Вы отклонили запрос в MetaMask.";
+    }
+    const message = (error as { message?: unknown }).message;
+    if (typeof message === "string" && message.trim()) return message;
+  }
+  if (error instanceof Error && error.message) return error.message;
+  return fallback;
 }
 
 async function fetchPosts(web3: Web3): Promise<Post[]> {
@@ -119,7 +147,7 @@ async function waitForReceipt(web3: Web3, hash: string, timeoutMs = 180000) {
     if (receipt) return receipt;
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
-  throw new Error("Транзакция не подтвердилась за отведённое время.");
+  throw new Error("Транзакция не подтвердилась за отведенное время.");
 }
 
 export default function Home() {
@@ -133,6 +161,8 @@ export default function Home() {
   const [posting, setPosting] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [connecting, setConnecting] = useState(false);
+  const walletRequestRef = useRef<Promise<string> | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -178,38 +208,116 @@ export default function Home() {
     }
   }, [web3]);
 
-  const ensureWallet = async () => {
-    if (!window.ethereum) {
-      throw new Error("MetaMask не найден. Установите расширение MetaMask.");
-    }
-    const accounts = (await window.ethereum.request({
-      method: "eth_requestAccounts",
-    })) as string[];
-    const chainId = (await window.ethereum.request({
-      method: "eth_chainId",
-    })) as string;
+  useEffect(() => {
+    const ethereum = window.ethereum;
+    if (!ethereum) return;
 
-    if (chainId !== SEPOLIA_CHAIN_ID_HEX) {
-      await window.ethereum.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: SEPOLIA_CHAIN_ID_HEX }],
-      });
+    void ethereum
+      .request({ method: "eth_accounts" })
+      .then((accounts) => {
+        const list = accounts as string[];
+        if (list?.[0]) setAccount(list[0]);
+      })
+      .catch(() => undefined);
+
+    if (!ethereum.on) return;
+
+    const handleAccountsChanged = (accounts: unknown) => {
+      const next =
+        Array.isArray(accounts) && typeof accounts[0] === "string"
+          ? accounts[0]
+          : null;
+      setAccount(next);
+    };
+
+    const handleChainChanged = () => {
+      void refresh();
+    };
+
+    ethereum.on("accountsChanged", handleAccountsChanged);
+    ethereum.on("chainChanged", handleChainChanged);
+
+    return () => {
+      ethereum.removeListener?.("accountsChanged", handleAccountsChanged);
+      ethereum.removeListener?.("chainChanged", handleChainChanged);
+    };
+  }, [refresh]);
+
+  const ensureWallet = () => {
+    if (walletRequestRef.current) {
+      return walletRequestRef.current;
     }
 
-    const from = accounts[0];
-    if (!from) {
-      throw new Error("В MetaMask нет доступного аккаунта.");
-    }
-    return from;
+    const request = (async () => {
+      const ethereum = window.ethereum;
+      if (!ethereum) {
+        throw new Error(
+          "MetaMask не найден. Установите расширение MetaMask и обновите страницу.",
+        );
+      }
+
+      let accounts = (await ethereum.request({
+        method: "eth_accounts",
+      })) as string[];
+
+      if (!accounts?.length) {
+        accounts = (await ethereum.request({
+          method: "eth_requestAccounts",
+        })) as string[];
+      }
+
+      const from = accounts?.[0];
+      if (!from) {
+        throw new Error("В MetaMask нет доступного аккаунта.");
+      }
+
+      const chainId = (await ethereum.request({
+        method: "eth_chainId",
+      })) as string;
+
+      if (chainId !== SEPOLIA_CHAIN_ID_HEX) {
+        try {
+          await ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: SEPOLIA_CHAIN_ID_HEX }],
+          });
+        } catch (switchError) {
+          const code = (switchError as { code?: number }).code;
+          if (code === 4902) {
+            await ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [SEPOLIA_CHAIN_PARAMS],
+            });
+          } else {
+            throw switchError;
+          }
+        }
+      }
+
+      return from;
+    })();
+
+    walletRequestRef.current = request;
+    const clear = () => {
+      if (walletRequestRef.current === request) {
+        walletRequestRef.current = null;
+      }
+    };
+    void request.then(clear, clear);
+
+    return request;
   };
 
   const connect = async () => {
     setError(null);
+    setConnecting(true);
     try {
       const from = await ensureWallet();
       setAccount(from);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Не удалось подключить кошелёк");
+      setError(getErrorMessage(err, "Не удалось подключить кошелек"));
+    } finally {
+      setConnecting(false);
     }
   };
 
@@ -238,16 +346,14 @@ export default function Home() {
         params: [{ from, to: CONTRACT_ADDRESS, data }],
       })) as string;
 
-      setStatus("Транзакция отправлена, ждём подтверждения...");
+      setStatus("Транзакция отправлена, ожидание подтверждения");
       await waitForReceipt(web3, txHash);
       setContent("");
       setTag("");
       setStatus("Пост опубликован.");
       await refresh();
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Не удалось опубликовать пост",
-      );
+      setError(getErrorMessage(err, "Не удалось опубликовать пост"));
     } finally {
       setPosting(false);
     }
@@ -271,8 +377,8 @@ export default function Home() {
       <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div>
-            <h1 className="text-xl font-semibold">Poster dApp</h1>
-            <p className="text-xs text-zinc-500">Гостевая книга в сети Sepolia</p>
+            <h1 className="text-xl font-semibold">PostApp</h1>
+            <p className="text-xs text-zinc-500">Посты в сети Sepolia</p>
           </div>
           <div className="flex items-center gap-3">
             {account ? (
@@ -282,16 +388,17 @@ export default function Home() {
             ) : (
               <button
                 onClick={connect}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                disabled={connecting}
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Connect
+                Подключить кошелек
               </button>
             )}
             <button
               onClick={() => void refresh()}
               className="rounded-lg border border-zinc-300 px-4 py-2 text-sm hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
             >
-              Обновить
+              Обновить страницу
             </button>
           </div>
         </div>
@@ -314,7 +421,7 @@ export default function Home() {
             <input
               value={tag}
               onChange={(event) => setTag(event.target.value)}
-              placeholder="Тег (например, hello)"
+              placeholder="Тег"
               className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-zinc-700 sm:max-w-xs"
             />
             <button
@@ -322,7 +429,7 @@ export default function Home() {
               disabled={posting}
               className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {posting ? "Отправка..." : "Опубликовать"}
+              {posting ? "Отправка" : "Опубликовать"}
             </button>
           </div>
           {status && <p className="text-sm text-green-600">{status}</p>}
@@ -350,12 +457,12 @@ export default function Home() {
           </div>
 
           {loading && (
-            <p className="text-sm text-zinc-500">Загрузка постов...</p>
+            <p className="text-sm text-zinc-500">Загрузка постов</p>
           )}
 
           {!loading && visiblePosts.length === 0 && (
             <p className="rounded-xl border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
-              Постов пока нет. Подключите кошелёк и опубликуйте первый.
+              Постов пока нет. Подключите кошелек и опубликуйте первый пост.
             </p>
           )}
 
