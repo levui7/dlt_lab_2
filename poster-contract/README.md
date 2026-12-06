@@ -1,57 +1,72 @@
-# Sample Hardhat 3 Project (`node:test` and `viem`)
+# Контракт Poster (Hardhat 3)
 
-This project showcases a Hardhat 3 project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+Смарт-контракт `Poster` для лабораторной работы № 2: публикация постов с тегами в сети Sepolia и эмиссия события `NewPost`.
 
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Структура проекта
 
-## Project Overview
+```
+contracts/    Solidity-контракты и их unit-тесты (*.t.sol)
+test/         интеграционные тесты на TypeScript
+ignition/     модули деплоя Hardhat Ignition
+hardhat.config.ts
+```
 
-This example project includes:
+## Установка
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+```powershell
+cd C:\Users\Sofya\Desktop\dlt_lab2\poster-contract
+npm install
+```
 
-## Usage
+## Тесты
 
-### Running Tests
+Запуск всех тестов:
 
-To run all the tests in the project, execute the following command:
-
-```shell
+```powershell
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `node:test` tests:
+Ожидаемый результат: `6 passing` (Solidity- и TS-тесты, включая `Poster → post ok`).
 
-```shell
+Отдельно можно запустить Solidity- или TypeScript-тесты:
+
+```powershell
 npx hardhat test solidity
 npx hardhat test nodejs
 ```
 
-### Make a deployment to Sepolia
+## Переменные окружения
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+Создайте файл `.env` на основе `.env.example`:
 
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+```
+SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
+SEPOLIA_PRIVATE_KEY=0x...
+ETHERSCAN_API_KEY=...
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+`SEPOLIA_PRIVATE_KEY` — приватный ключ аккаунта с тестовыми ETH в Sepolia. `ETHERSCAN_API_KEY` нужен для верификации контракта. Файл `.env` не должен попадать в git (он уже в `.gitignore`).
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+## Деплой в Sepolia
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+```powershell
+npx hardhat ignition deploy --network sepolia ignition/modules/Poster-deploy.ts
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+## Верификация в Etherscan
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
+```powershell
+npx hardhat verify etherscan --network sepolia <АДРЕС_КОНТРАКТА>
 ```
+
+## Результат деплоя
+
+- Сеть: **Sepolia** (chainId `11155111`)
+- Адрес контракта: `0xE399f8eD486b0f3791909Ea7c155cEE1B621bca3`
+- Etherscan: https://sepolia.etherscan.io/address/0xE399f8eD486b0f3791909Ea7c155cEE1B621bca3#code
+
+## Технологии
+
+- Solidity `0.8.34`
+- Hardhat 3 и Hardhat Ignition
+- viem и нативный тест-раннер Node.js (`node:test`)
