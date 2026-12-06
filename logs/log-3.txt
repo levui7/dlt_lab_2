@@ -26,3 +26,13 @@ PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> npm install
 PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> npm add web3
 
 PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> npm run dev
+
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+PS C:\Users\Sofya\Desktop\dlt_lab2\poster-ui> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261206152826
+**********************
