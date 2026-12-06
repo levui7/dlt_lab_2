@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PostApp",
-  description: "Посты в сети Sepolia",
+  title: "TokenApp",
+  description: "ERC-20 токен в сети Sepolia",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
